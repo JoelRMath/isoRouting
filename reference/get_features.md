@@ -27,7 +27,7 @@ yaml::write_yaml(list(
   target_variables = c("x1", "x2")
 ), cfg)
 eng <- methods::new("DiagnosticEngine", config_path = cfg)
-#> DiagnosticEngine initialized. Schema loaded from: file19e937fd74c2.yaml
+#> DiagnosticEngine initialized. Schema loaded from: file1c3066fc4c41.yaml
 get_features(eng)
 #> $target_variables
 #> [1] "x1" "x2"

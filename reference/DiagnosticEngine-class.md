@@ -115,6 +115,6 @@ yaml::write_yaml(list(
   target_variables = c("x1", "x2")
 ), cfg)
 eng <- methods::new("DiagnosticEngine", config_path = cfg)
-#> DiagnosticEngine initialized. Schema loaded from: file19e96759ec7e.yaml
+#> DiagnosticEngine initialized. Schema loaded from: file1c3049d08ee8.yaml
 unlink(cfg)
 ```

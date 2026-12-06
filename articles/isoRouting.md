@@ -3113,31 +3113,35 @@ Figure 26: Time course of the four anomaly archetypes extracted at T =
 [Figure 26](#fig-engineered-comprehensive-medoids) reveals four distinct
 signatures:
 
-- **Archetype 1:** Characterized by a dip in `t_supply` and a
-  simultaneous spike in `rh_supply` at $`t = 0`$, while return
-  variables, outdoor conditions, `sp_return`, `power`, and `energy`
-  remain stable. This profile indicates a brief, unpowered moisture
-  disturbance in the supply air.
+- **Archetype 1:** Characterized by a dip in `t_supply` (and
+  `t_saturation`) alongside a simultaneous rise in `rh_supply` around
+  $`t = 0`$, while `t_return`, `rh_return`, `sp_return` (held near
+  $`18.5^\circ\text{C}`$), and outdoor conditions remain stable. Because
+  `power` ($`\approx 3`$) and `energy` ($`\approx 7\text{–}8`$) stay
+  steady at a medium operating level rather than stepping up or down,
+  this profile reflects a brief cooling and moisture disturbance in the
+  supply air under constant electrical load.
 - **Archetype 2:** Represents a system startup. At $`t = 0`$, `power`
   and `energy` step up sharply from near zero, accompanied by rising
   `t_supply` and `t_return` and falling `rh_supply` and `rh_return` as
   the air is heated without added moisture. Setpoint and outdoor
   variables remain constant.
-- **Archetype 3:** Captures an unpowered thermal surge. At $`t = 0`$,
-  `t_supply` spikes and remains elevated while `rh_supply` drops, yet
-  `power` and `energy` stay near zero. This decoupling of thermal output
-  from electrical input could reflect an external mechanical fault (such
-  as a leaking heating valve).
+- **Archetype 3:** Captures an abrupt thermal surge under steady high
+  load. At $`t = 0`$, `t_supply` (and `t_saturation`) spikes sharply and
+  remains elevated while `rh_supply` drops, even though `power` holds
+  flat near its upper level ($`\approx 5`$) and `energy` stays elevated
+  ($`\approx 12\text{–}15`$). This sudden jump in thermal output without
+  a corresponding step in electrical input could reflect a delayed
+  heat-delivery event or an external mechanical/valve transition.
 - **Archetype 4:** Represents a system shutdown. At $`t = 0`$, `power`
-  and `energy` drop to zero, initiating a steady decay in `t_supply` and
-  `t_return` alongside a steady rise in `rh_supply` and `rh_return`,
-  while outdoor conditions and the setpoint remain flat.
-
-To quantify which features drive each archetype, `isoRouting` implements
-Leave-One-Covariate-Out (LOCO) ablation via method `ablate_features`.
-For each medoid, the method replaces one target variable at a time with
-its global median, recomputes the anomaly score, and ranks features by
-the resulting score drop.
+  and `energy` drop sharply to zero, initiating a steady decay in
+  `t_supply` and `t_return` alongside a steady rise in `rh_supply` and
+  `rh_return`, while the setpoint and outdoor conditions remain largely
+  stable. To quantify which features drive each archetype, `isoRouting`
+  implements Leave-One-Covariate-Out (LOCO) ablation via method
+  `ablate_features`. For each medoid, the method replaces one target
+  variable at a time with its global median, recomputes the anomaly
+  score, and ranks features by the resulting score drop.
 
 Run Ablation Tests
 
@@ -3216,13 +3220,14 @@ the visual trajectory analysis:
 
 - **Archetype 1:** Driven primarily by moisture features
   (`d_humidity_delta_15m` and `humidity_delta`), with no power features
-  among the top contributors, confirming an unpowered moisture
-  disturbance.
+  among the top contributors, confirming a supply-air cooling/moisture
+  disturbance under steady power.
 - **Archetype 2:** Led by `dw_power`, followed by thermal and energy
   step changes, consistent with a system startup.
 - **Archetype 3:** Dominated by thermal step changes and saturation
   margins (`d_t_supply_15m`, `d_supply_margin_15m`) without power
-  contributions, confirming an unpowered thermal fault.
+  contributions, confirming a thermal surge decoupled from any step
+  change in electrical power.
 - **Archetype 4:** Driven by shifts in saturation margins
   (`d_supply_margin_15m`, `displacement_return_margin`) and short-term
   temperature derivatives, matching a system shutdown.
