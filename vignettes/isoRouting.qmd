@@ -2835,7 +2835,7 @@ print(fig_ablation)
 The LOCO ablation rankings (@fig-ablation-results) confirm the visual trajectory analysis:
 
 * **Archetype 1:** Driven primarily by moisture features (`d_humidity_delta_15m` and `humidity_delta`), with no power features among the top contributors, confirming a supply-air cooling/moisture disturbance under steady power.
-* **Archetype 2:** Led by `dw_power`, followed by thermal and energy step changes, consistent with a system startup.
+* **Archetype 2:** Led by `dw_power`, followed by thermal and energy step changes, consistent with a system startup. 
 * **Archetype 3:** Dominated by thermal step changes and saturation margins (`d_t_supply_15m`, `d_supply_margin_15m`) without power contributions, confirming a thermal surge decoupled from any step change in electrical power.
 * **Archetype 4:** Driven by shifts in saturation margins (`d_supply_margin_15m`, `displacement_return_margin`) and short-term temperature derivatives, matching a system shutdown.
 
