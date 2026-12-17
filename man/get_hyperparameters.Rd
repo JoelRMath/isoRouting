@@ -12,6 +12,11 @@ get_hyperparameters(object)
 \arguments{
 \item{object}{A DiagnosticEngine object.}
 }
+\value{
+A named \code{list} containing the engine hyperparameters
+(\code{anomaly_threshold}, \code{temporal_window_hours}, \code{sample_size},
+and \code{ntrees}) controlling Isolation Forest training and medoid windowing.
+}
 \description{
 Returns the machine learning parameters parsed from the configuration.
 }

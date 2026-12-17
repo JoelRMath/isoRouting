@@ -12,6 +12,12 @@ get_time_course(object)
 \arguments{
 \item{object}{A DiagnosticEngine object.}
 }
+\value{
+A \code{data.frame} containing the schema-validated raw time course
+(\code{timestamp}, target variables, and context variables) stored in the
+engine. Returns an empty \code{data.frame} with a warning if
+\code{ingest_time_course()} has not been run.
+}
 \description{
 Returns the schema-validated raw time course data.
 }

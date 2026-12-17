@@ -12,6 +12,12 @@ get_scored_time_course(object)
 \arguments{
 \item{object}{A DiagnosticEngine object.}
 }
+\value{
+A \code{data.frame} containing the ingested time course appended with
+the numeric \code{anomaly_score} column for every observation. Returns an
+empty \code{data.frame} with a warning if \code{extract_anomalies()} has
+not been run.
+}
 \description{
 Returns the complete time course containing all anomaly scores, regardless of threshold.
 }

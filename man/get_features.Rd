@@ -12,6 +12,11 @@ get_features(object)
 \arguments{
 \item{object}{A DiagnosticEngine object.}
 }
+\value{
+A named \code{list} with two character vectors, \code{target_variables}
+and \code{context_variables}, specifying the modeled features and contextual
+columns parsed from the YAML configuration file.
+}
 \description{
 Returns the target and context variables defined for the engine.
 }

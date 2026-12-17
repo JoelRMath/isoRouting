@@ -10,7 +10,7 @@ assess_forest_stability(
   tree_counts = c(10, 50, 100, 200, 300, 400, 500),
   sample_sizes = c(64, 128, 256, 512),
   baseline_trees = 2000,
-  seed = 42
+  seed = NULL
 )
 }
 \arguments{
@@ -24,7 +24,9 @@ assess_forest_stability(
 
 \item{baseline_trees}{Integer. The number of trees for the ground-truth baseline model (default 2000).}
 
-\item{seed}{Integer for reproducibility.}
+\item{seed}{Optional integer seed passed to \code{isotree::isolation.forest()}
+for reproducibility. If \code{NULL} (default), a seed is drawn from R's
+current random number stream.}
 }
 \value{
 A tidy data.frame containing the Spearman correlation for each parameter combination.

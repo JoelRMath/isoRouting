@@ -12,6 +12,14 @@ get_ledger(object)
 \arguments{
 \item{object}{A DiagnosticEngine object.}
 }
+\value{
+A \code{data.frame} containing anomalies ranked within
+their assigned clusters, with columns \code{anomaly_cluster},
+\code{cluster_rank}, and \code{topological_distance} (leaf-Hamming distance
+to the cluster medoid) alongside timestamps, anomaly scores, and schema
+variables. Returns an empty \code{data.frame} with a warning if
+\code{commit_ledger()} has not been run.
+}
 \description{
 Extracts the ranked anomaly ledger as a flat data.frame.
 }

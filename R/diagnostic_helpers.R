@@ -9,8 +9,9 @@
 #' @param tree_counts Numeric vector of tree counts to evaluate (e.g., c(10, 50, 100, 500)).
 #' @param sample_sizes Numeric vector of sample sizes to evaluate (e.g., c(64, 128, 256)).
 #' @param baseline_trees Integer. The number of trees for the ground-truth baseline model (default 2000).
-#' @param seed Integer for reproducibility.
-#' 
+#' @param seed Optional integer seed passed to \code{isotree::isolation.forest()}
+#' for reproducibility. If \code{NULL} (default), a seed is drawn from R's
+#' current random number stream.
 #' @return A tidy data.frame containing the Spearman correlation for each parameter combination.
 #' @examples
 #' set.seed(42)
@@ -30,7 +31,7 @@ assess_forest_stability <- function(data,
                                     tree_counts = c(10, 50, 100, 200, 300, 400, 500), 
                                     sample_sizes = c(64, 128, 256, 512), 
                                     baseline_trees = 2000, 
-                                    seed = 42) {
+                                    seed = NULL) {
   
   # Ensure clean feature matrix
   if (!all(target_features %in% colnames(data))) {
@@ -40,14 +41,16 @@ assess_forest_stability <- function(data,
   feature_matrix <- data[, target_features, drop = FALSE]
   feature_matrix <- stats::na.omit(feature_matrix)
   
+  iso_seed <- if (is.null(seed)) sample.int(.Machine$integer.max, 1L) else as.integer(seed)
+  
   # 1. Establish the Baseline Ground-Truth Model
   message(sprintf("Fitting %d-tree baseline model for ground-truth rankings...", baseline_trees))
-  set.seed(seed)
   baseline_model <- suppressWarnings(isotree::isolation.forest(
     feature_matrix, 
     ntrees = baseline_trees, 
     sample_size = min(max(sample_sizes), nrow(feature_matrix)), 
-    missing_action = "fail"
+    missing_action = "fail",
+    seed = iso_seed
   ))
   baseline_scores <- stats::predict(baseline_model, feature_matrix)
   
@@ -63,14 +66,13 @@ assess_forest_stability <- function(data,
       message(sprintf("Testing %d/%d: ntrees = %d, sample_size = %d", 
                       iteration, total_fits, n_trees, s_size))
       
-      set.seed(seed)
       test_model <- suppressWarnings(isotree::isolation.forest(
         feature_matrix, 
         ntrees = n_trees, 
         sample_size = min(s_size, nrow(feature_matrix)), 
-        missing_action = "fail"
+        missing_action = "fail",
+        seed = iso_seed
       ))
-      
       test_scores <- stats::predict(test_model, feature_matrix)
       
       # Calculate Spearman rank correlation against the baseline
@@ -220,7 +222,6 @@ simulate_lid_control <- function(engine, N, iterations = 200, k = 5) {
   iso_model <- engine@model
   if (is.null(iso_model)) {
     hyps <- engine@hyperparameters
-    set.seed(42)
     iso_model <- suppressWarnings(
       isotree::isolation.forest(
         features,
@@ -328,7 +329,6 @@ simulate_dip_control <- function(object, N, iterations = 200) {
   iso_model <- object@model
   if (is.null(iso_model)) {
     hyps <- object@hyperparameters
-    set.seed(42)
     iso_model <- suppressWarnings(
       isotree::isolation.forest(
         features,

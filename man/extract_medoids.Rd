@@ -18,6 +18,13 @@ extract_medoids(object, threshold = NULL, N = NULL, k = NULL)
 
 \item{k}{Integer. The number of archetypal clusters to extract.}
 }
+\value{
+An updated \code{DiagnosticEngine} S4 object with the \code{medoids},
+\code{cluster_radii}, and \code{baseline_signatures} slots populated for
+downstream interpretation and streaming triage (and upstream anomaly,
+distance, and calibration slots updated if \code{threshold} or \code{N} is
+supplied).
+}
 \description{
 Extract Topological Medoids
 }

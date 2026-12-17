@@ -12,6 +12,13 @@ get_medoids(object)
 \arguments{
 \item{object}{A DiagnosticEngine object.}
 }
+\value{
+A \code{data.frame} combining temporal context windows
+around each extracted cluster medoid, including \code{cluster} and
+\code{medoid_timestamp} columns alongside the ingested schema variables.
+Returns an empty \code{data.frame} with a warning if \code{extract_medoids()}
+has not been run.
+}
 \description{
 Extracts the unscaled physical anomaly archetypes as a combined data.frame.
 }

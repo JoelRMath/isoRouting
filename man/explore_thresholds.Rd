@@ -28,6 +28,11 @@ explore_thresholds(
 
 \item{sample_size}{Integer. Overrides YAML if provided.}
 }
+\value{
+A \code{data.frame} with two columns: \code{Threshold} (numeric
+candidate anomaly score cutoffs) and \code{Event_Count} (integer count of
+observations scoring at or above each threshold).
+}
 \description{
 Rapidly scores the feature space and returns a mapping of
 anomaly thresholds to the number of extracted events.

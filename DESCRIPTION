@@ -3,12 +3,15 @@ Title: Diagnostic Engine for Multivariate Time Series
 Version: 0.1.0
 Authors@R: person("Joël R.", "Pradines", email = "joel.pradines@gmail.com", role = c("aut", "cre"))
 Description: Provides a deterministic routing engine for multivariate time series
-    anomaly detection. By extracting terminal leaf memberships from Isolation Forests
-    (Liu et al., 2008 <doi:10.1109/ICDM.2008.17>), it clusters anomalies using
-    scale-free Hamming distances and divisive hierarchical clustering. Includes
-    methods to calibrate anomaly thresholds via Hartigan's Dip statistic and Local
-    Intrinsic Dimensionality, extract representative medoids, and route streaming
-    data into known or novel anomaly archetypes.
+    anomaly detection. Extracts terminal leaf memberships from Isolation Forests
+    (Liu et al. (2008) <doi:10.1109/ICDM.2008.17>) to cluster anomalies via
+    scale-free Hamming distances and divisive hierarchical clustering
+    (Kaufman and Rousseeuw (1990) <doi:10.1002/9780470316801>). Includes methods
+    to calibrate anomaly thresholds using Hartigan's Dip statistic
+    (Hartigan and Hartigan (1985) <doi:10.1214/aos/1176346577>) and Local
+    Intrinsic Dimensionality (Amsaleg et al. (2015) <doi:10.1145/2783258.2783405>),
+    extract representative medoids, and route streaming data into known or novel
+    anomaly archetypes.
 License: MIT + file LICENSE
 URL: https://github.com/joelRMath/isoRouting, https://joelrmath.github.io/isoRouting/
 BugReports: https://github.com/joelRMath/isoRouting/issues

@@ -38,7 +38,7 @@ evaluate_k_stability(
 }
 \value{
 A \code{data.frame} containing the stability profile with columns: \code{Threshold},
-\code{N_Anomalies}, \code{Opt_k}, \code{Max_Silhouette}, and \code{Hartigans_D}.
+\code{N_Anomalies}, \code{Opt_k}, \code{Max_Silhouette}, \code{Hartigans_D}, \code{Global_LID}, \code{Min_Cluster_LID}, and \code{Max_Cluster_LID}.
 }
 \description{
 Sweeps a range of anomaly thresholds defined by sample size bounds (\code{max_N} and \code{min_N})

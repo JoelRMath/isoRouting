@@ -86,6 +86,9 @@ setClass(
 #' @title Get Engine Hyperparameters
 #' @description Returns the machine learning parameters parsed from the configuration.
 #' @param object A DiagnosticEngine object.
+#' @return A named \code{list} containing the engine hyperparameters
+#'   (\code{anomaly_threshold}, \code{temporal_window_hours}, \code{sample_size},
+#'   and \code{ntrees}) controlling Isolation Forest training and medoid windowing.
 #' @examples
 #' cfg <- tempfile(fileext = ".yaml")
 #' yaml::write_yaml(list(
@@ -102,6 +105,9 @@ setGeneric("get_hyperparameters", function(object) standardGeneric("get_hyperpar
 #' @title Get Feature Schema
 #' @description Returns the target and context variables defined for the engine.
 #' @param object A DiagnosticEngine object.
+#' @return A named \code{list} with two character vectors, \code{target_variables}
+#'   and \code{context_variables}, specifying the modeled features and contextual
+#'   columns parsed from the YAML configuration file.
 #' @examples
 #' cfg <- tempfile(fileext = ".yaml")
 #' yaml::write_yaml(list(
@@ -118,6 +124,12 @@ setGeneric("get_features", function(object) standardGeneric("get_features"))
 #' @title Get Forensic Ledger
 #' @description Extracts the ranked anomaly ledger as a flat data.frame.
 #' @param object A DiagnosticEngine object.
+#' @return A \code{data.frame} containing anomalies ranked within
+#'   their assigned clusters, with columns \code{anomaly_cluster},
+#'   \code{cluster_rank}, and \code{topological_distance} (leaf-Hamming distance
+#'   to the cluster medoid) alongside timestamps, anomaly scores, and schema
+#'   variables. Returns an empty \code{data.frame} with a warning if
+#'   \code{commit_ledger()} has not been run.
 #' @examples
 #' set.seed(42)
 #' df <- data.frame(
@@ -145,6 +157,11 @@ setGeneric("get_ledger", function(object) standardGeneric("get_ledger"))
 #' @title Get Topological Medoids
 #' @description Extracts the unscaled physical anomaly archetypes as a combined data.frame.
 #' @param object A DiagnosticEngine object.
+#' @return A \code{data.frame} combining temporal context windows
+#'   around each extracted cluster medoid, including \code{cluster} and
+#'   \code{medoid_timestamp} columns alongside the ingested schema variables.
+#'   Returns an empty \code{data.frame} with a warning if \code{extract_medoids()}
+#'   has not been run.
 #' @examples
 #' set.seed(42)
 #' df <- data.frame(
@@ -287,6 +304,11 @@ setGeneric("calibrate", function(object, min_k = 2, max_k = 8) standardGeneric("
 #' @param k Integer. The number of archetypal clusters to extract.
 #' @param threshold Numeric. Optional. The anomaly score threshold to define the statistical substrate.
 #' @param N Integer. Optional. The target number of anomalies to isolate.
+#' @return An updated \code{DiagnosticEngine} S4 object with the \code{medoids},
+#'   \code{cluster_radii}, and \code{baseline_signatures} slots populated for
+#'   downstream interpretation and streaming triage (and upstream anomaly,
+#'   distance, and calibration slots updated if \code{threshold} or \code{N} is
+#'   supplied).
 #' @examples
 #' set.seed(42)
 #' df <- data.frame(
@@ -382,6 +404,10 @@ setGeneric("predict_stream", function(object, new_data) standardGeneric("predict
 #' @title Get Ingested Time Course
 #' @description Returns the schema-validated raw time course data.
 #' @param object A DiagnosticEngine object.
+#' @return A \code{data.frame} containing the schema-validated raw time course
+#'   (\code{timestamp}, target variables, and context variables) stored in the
+#'   engine. Returns an empty \code{data.frame} with a warning if
+#'   \code{ingest_time_course()} has not been run.
 #' @examples
 #' set.seed(42)
 #' df <- data.frame(
@@ -409,6 +435,9 @@ setGeneric("get_time_course", function(object) standardGeneric("get_time_course"
 #' @param thresholds Numeric vector of thresholds to test.
 #' @param ntrees Integer. Overrides YAML if provided.
 #' @param sample_size Integer. Overrides YAML if provided.
+#' @return A \code{data.frame} with two columns: \code{Threshold} (numeric
+#'   candidate anomaly score cutoffs) and \code{Event_Count} (integer count of
+#'   observations scoring at or above each threshold).
 #' @examples
 #' set.seed(42)
 #' df <- data.frame(
@@ -446,7 +475,7 @@ setGeneric("explore_thresholds", function(object, thresholds = seq(0.50, 0.80, b
 #' @param max_k Integer. The maximum number of clusters to evaluate during DIANA partitioning. Default is 10.
 #'
 #' @return A \code{data.frame} containing the stability profile with columns: \code{Threshold}, 
-#' \code{N_Anomalies}, \code{Opt_k}, \code{Max_Silhouette}, and \code{Hartigans_D}.
+#' \code{N_Anomalies}, \code{Opt_k}, \code{Max_Silhouette}, \code{Hartigans_D}, \code{Global_LID}, \code{Min_Cluster_LID}, and \code{Max_Cluster_LID}.
 #' @examples
 #' set.seed(42)
 #' df <- data.frame(
@@ -542,6 +571,10 @@ setGeneric("ablate_features", function(object) standardGeneric("ablate_features"
 #' @title Get Scored Time Course
 #' @description Returns the complete time course containing all anomaly scores, regardless of threshold.
 #' @param object A DiagnosticEngine object.
+#' @return A \code{data.frame} containing the ingested time course appended with
+#'   the numeric \code{anomaly_score} column for every observation. Returns an
+#'   empty \code{data.frame} with a warning if \code{extract_anomalies()} has
+#'   not been run.
 #' @examples
 #' set.seed(42)
 #' df <- data.frame(
@@ -822,7 +855,6 @@ setMethod("extract_anomalies", "DiagnosticEngine", function(object, threshold) {
   message(sprintf("Training Isolation Forest (ntrees=%d, sample_size=%d) and scoring feature space...", 
                   ntrees, sample_size))
   
-  set.seed(42)
   actual_sample_size <- min(sample_size, nrow(object@feature_matrix))
   
   iso_model <- suppressWarnings(isotree::isolation.forest(
@@ -1200,7 +1232,6 @@ setMethod("explore_thresholds", "DiagnosticEngine", function(object, thresholds,
   if (is.null(sample_size)) sample_size <- hyps$sample_size
   
   message("Scoring feature space to build threshold curve...")
-  set.seed(42)
   actual_size <- min(sample_size, nrow(object@feature_matrix))
   
   iso_model <- suppressWarnings(isotree::isolation.forest(
@@ -1298,7 +1329,6 @@ setMethod("evaluate_k_stability", "DiagnosticEngine", function(object, max_N, mi
   sample_size <- hyps$sample_size
   
   message("Training static Isolation Forest for stability sweep...")
-  set.seed(42)
   actual_size <- min(sample_size, nrow(object@feature_matrix))
   
   iso_model <- suppressWarnings(isotree::isolation.forest(
@@ -1448,7 +1478,6 @@ setMethod("get_threshold_at_N", signature("DiagnosticEngine"), function(object, 
     # 3. Fallback: train temporary model only if uninitialized
     hyps <- object@hyperparameters
     actual_size <- min(hyps$sample_size, n_rows)
-    set.seed(42)
     temp_model <- suppressWarnings(
       isotree::isolation.forest(
         features, 
