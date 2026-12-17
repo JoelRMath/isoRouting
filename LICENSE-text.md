@@ -1,4 +1,4 @@
 # License
 
     YEAR: 2026
-    COPYRIGHT HOLDER: hvacpred authors
+    COPYRIGHT HOLDER: Joel R. Pradines

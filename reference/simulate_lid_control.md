@@ -53,13 +53,13 @@ yaml::write_yaml(list(
 ), cfg)
 
 eng <- methods::new("DiagnosticEngine", config_path = cfg)
-#> DiagnosticEngine initialized. Schema loaded from: file1c3045f3f939.yaml
+#> DiagnosticEngine initialized. Schema loaded from: file194466e5b420.yaml
 eng <- ingest_time_course(eng, df)
 #> Time course ingested successfully. Data locked at 100 rows by 3 schema variables.
 lid_ctrl <- simulate_lid_control(eng, N = c(10, 20), iterations = 10, k = 5)
 print(lid_ctrl)
 #>     N   Median      Q05      Q25      Q50      Q75       Q95 Threshold
-#> 99 10 7.171225 5.696036 6.477057 7.171225 9.192844 14.155150 0.5667017
-#> 90 20 6.135869 5.165702 5.390238 6.135869 7.079546  8.845529 0.5294994
+#> 99 10 7.096957 4.870753 5.792864 7.096957 8.723803 11.894656 0.5667017
+#> 90 20 5.578577 4.619809 5.362195 5.578577 5.836588  8.803633 0.5294994
 unlink(cfg)
 ```

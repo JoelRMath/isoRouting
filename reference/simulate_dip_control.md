@@ -49,13 +49,13 @@ yaml::write_yaml(list(
 ), cfg)
 
 eng <- methods::new("DiagnosticEngine", config_path = cfg)
-#> DiagnosticEngine initialized. Schema loaded from: file1c307f5fc217.yaml
+#> DiagnosticEngine initialized. Schema loaded from: file19447f62bf4b.yaml
 eng <- ingest_time_course(eng, df)
 #> Time course ingested successfully. Data locked at 100 rows by 3 schema variables.
 dip_ctrl <- simulate_dip_control(eng, N = c(10, 20), iterations = 10)
 print(dip_ctrl)
-#>     N     Median        Q05        Q95 Threshold
-#> 99 10 0.08333333 0.06666667 0.11722222 0.5667017
-#> 90 20 0.07894737 0.06552632 0.08565789 0.5294994
+#>     N     Median        Q05       Q95 Threshold
+#> 99 10 0.09444444 0.07370370 0.1368056 0.5667017
+#> 90 20 0.08815789 0.07368421 0.1069737 0.5294994
 unlink(cfg)
 ```

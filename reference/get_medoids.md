@@ -18,6 +18,15 @@ get_medoids(object)
 
   A DiagnosticEngine object.
 
+## Value
+
+A `data.frame` combining temporal context windows around each extracted
+cluster medoid, including `cluster` and `medoid_timestamp` columns
+alongside the ingested schema variables. Returns an empty `data.frame`
+with a warning if
+[`extract_medoids()`](https://joelrmath.github.io/isoRouting/reference/extract_medoids.md)
+has not been run.
+
 ## Examples
 
 ``` r
@@ -36,7 +45,7 @@ yaml::write_yaml(list(
   target_variables = c("x1", "x2")
 ), cfg)
 eng <- methods::new("DiagnosticEngine", config_path = cfg)
-#> DiagnosticEngine initialized. Schema loaded from: file1c307970369c.yaml
+#> DiagnosticEngine initialized. Schema loaded from: file19441381fcb1.yaml
 eng <- ingest_time_course(eng, df)
 #> Time course ingested successfully. Data locked at 100 rows by 3 schema variables.
 eng <- extract_medoids(eng, N = 14, k = 2)

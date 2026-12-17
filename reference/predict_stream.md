@@ -47,7 +47,7 @@ yaml::write_yaml(list(
   target_variables = c("x1", "x2")
 ), cfg)
 eng <- methods::new("DiagnosticEngine", config_path = cfg)
-#> DiagnosticEngine initialized. Schema loaded from: file1c303e642b7c.yaml
+#> DiagnosticEngine initialized. Schema loaded from: file194444e5cf0d.yaml
 eng <- ingest_time_course(eng, df)
 #> Time course ingested successfully. Data locked at 100 rows by 3 schema variables.
 eng <- extract_medoids(eng, N = 14, k = 2)
@@ -85,6 +85,6 @@ routed <- predict_stream(eng, new_df)
 table(routed$predicted_state)
 #> 
 #> Background  Cluster 1 
-#>         10         20 
+#>          9         21 
 unlink(cfg)
 ```

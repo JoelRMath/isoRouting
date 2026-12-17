@@ -17,6 +17,12 @@ get_features(object)
 
   A DiagnosticEngine object.
 
+## Value
+
+A named `list` with two character vectors, `target_variables` and
+`context_variables`, specifying the modeled features and contextual
+columns parsed from the YAML configuration file.
+
 ## Examples
 
 ``` r
@@ -27,7 +33,7 @@ yaml::write_yaml(list(
   target_variables = c("x1", "x2")
 ), cfg)
 eng <- methods::new("DiagnosticEngine", config_path = cfg)
-#> DiagnosticEngine initialized. Schema loaded from: file1c3066fc4c41.yaml
+#> DiagnosticEngine initialized. Schema loaded from: file19441bb8705f.yaml
 get_features(eng)
 #> $target_variables
 #> [1] "x1" "x2"

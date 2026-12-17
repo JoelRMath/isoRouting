@@ -63,8 +63,8 @@ evaluate_k_stability(
 ## Value
 
 A `data.frame` containing the stability profile with columns:
-`Threshold`, `N_Anomalies`, `Opt_k`, `Max_Silhouette`, and
-`Hartigans_D`.
+`Threshold`, `N_Anomalies`, `Opt_k`, `Max_Silhouette`, `Hartigans_D`,
+`Global_LID`, `Min_Cluster_LID`, and `Max_Cluster_LID`.
 
 ## Examples
 
@@ -84,7 +84,7 @@ yaml::write_yaml(list(
   target_variables = c("x1", "x2")
 ), cfg)
 eng <- methods::new("DiagnosticEngine", config_path = cfg)
-#> DiagnosticEngine initialized. Schema loaded from: file1c3027ce83e9.yaml
+#> DiagnosticEngine initialized. Schema loaded from: file19443dd83680.yaml
 eng <- ingest_time_course(eng, df)
 #> Time course ingested successfully. Data locked at 100 rows by 3 schema variables.
 evaluate_k_stability(eng, max_N = 20, min_N = 10, nb_steps = 3, min_k = 2, max_k = 4)

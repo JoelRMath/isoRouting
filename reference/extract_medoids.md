@@ -30,6 +30,14 @@ extract_medoids(object, threshold = NULL, N = NULL, k = NULL)
 
   Integer. The number of archetypal clusters to extract.
 
+## Value
+
+An updated `DiagnosticEngine` S4 object with the `medoids`,
+`cluster_radii`, and `baseline_signatures` slots populated for
+downstream interpretation and streaming triage (and upstream anomaly,
+distance, and calibration slots updated if `threshold` or `N` is
+supplied).
+
 ## Examples
 
 ``` r
@@ -48,7 +56,7 @@ yaml::write_yaml(list(
   target_variables = c("x1", "x2")
 ), cfg)
 eng <- methods::new("DiagnosticEngine", config_path = cfg)
-#> DiagnosticEngine initialized. Schema loaded from: file1c304d295664.yaml
+#> DiagnosticEngine initialized. Schema loaded from: file19443e620b1c.yaml
 eng <- ingest_time_course(eng, df)
 #> Time course ingested successfully. Data locked at 100 rows by 3 schema variables.
 eng <- extract_medoids(eng, N = 14, k = 2)

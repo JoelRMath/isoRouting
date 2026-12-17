@@ -51,7 +51,7 @@ Useful for pre-flight hyperparameter tuning.</p>
 <span>  tree_counts <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">10</span>, <span class="fl">50</span>, <span class="fl">100</span>, <span class="fl">200</span>, <span class="fl">300</span>, <span class="fl">400</span>, <span class="fl">500</span><span class="op">)</span>,</span>
 <span>  sample_sizes <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">64</span>, <span class="fl">128</span>, <span class="fl">256</span>, <span class="fl">512</span><span class="op">)</span>,</span>
 <span>  baseline_trees <span class="op">=</span> <span class="fl">2000</span>,</span>
-<span>  seed <span class="op">=</span> <span class="fl">42</span></span>
+<span>  seed <span class="op">=</span> <span class="cn">NULL</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
 
@@ -80,7 +80,9 @@ Useful for pre-flight hyperparameter tuning.</p>
 
 
 <dt id="arg-seed">seed<a class="anchor" aria-label="anchor" href="#arg-seed"></a></dt>
-<dd><p>Integer for reproducibility.</p></dd>
+<dd><p>Optional integer seed passed to <code><a href="https://rdrr.io/pkg/isotree/man/isolation.forest.html" class="external-link">isotree::isolation.forest()</a></code>
+for reproducibility. If <code>NULL</code> (default), a seed is drawn from R's
+current random number stream.</p></dd>
 
 </dl></div>
     <div class="section level2">
@@ -108,10 +110,10 @@ Useful for pre-flight hyperparameter tuning.</p>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> Stability assessment complete.</span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">res</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>   ntrees sample_size spearman_rho</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 1     10          32    0.8949714</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 2     25          32    0.9479856</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 3     10          64    0.8524640</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 4     25          64    0.9573357</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 1     10          32    0.9102660</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 2     25          32    0.9388475</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 3     10          64    0.9065766</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 4     25          64    0.9769725</span>
 </code></pre></div>
     </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>

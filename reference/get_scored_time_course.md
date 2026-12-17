@@ -18,6 +18,14 @@ get_scored_time_course(object)
 
   A DiagnosticEngine object.
 
+## Value
+
+A `data.frame` containing the ingested time course appended with the
+numeric `anomaly_score` column for every observation. Returns an empty
+`data.frame` with a warning if
+[`extract_anomalies()`](https://joelrmath.github.io/isoRouting/reference/extract_anomalies.md)
+has not been run.
+
 ## Examples
 
 ``` r
@@ -36,7 +44,7 @@ yaml::write_yaml(list(
   target_variables = c("x1", "x2")
 ), cfg)
 eng <- methods::new("DiagnosticEngine", config_path = cfg)
-#> DiagnosticEngine initialized. Schema loaded from: file1c303f5cef7a.yaml
+#> DiagnosticEngine initialized. Schema loaded from: file194446fa356e.yaml
 eng <- ingest_time_course(eng, df)
 #> Time course ingested successfully. Data locked at 100 rows by 3 schema variables.
 eng <- extract_anomalies(eng, threshold = 0.55)

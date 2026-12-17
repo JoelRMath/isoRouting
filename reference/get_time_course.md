@@ -17,6 +17,14 @@ get_time_course(object)
 
   A DiagnosticEngine object.
 
+## Value
+
+A `data.frame` containing the schema-validated raw time course
+(`timestamp`, target variables, and context variables) stored in the
+engine. Returns an empty `data.frame` with a warning if
+[`ingest_time_course()`](https://joelrmath.github.io/isoRouting/reference/ingest_time_course.md)
+has not been run.
+
 ## Examples
 
 ``` r
@@ -33,7 +41,7 @@ yaml::write_yaml(list(
   target_variables = c("x1", "x2")
 ), cfg)
 eng <- methods::new("DiagnosticEngine", config_path = cfg)
-#> DiagnosticEngine initialized. Schema loaded from: file1c303c47d300.yaml
+#> DiagnosticEngine initialized. Schema loaded from: file19442f0a519c.yaml
 eng <- ingest_time_course(eng, df)
 #> Time course ingested successfully. Data locked at 100 rows by 3 schema variables.
 head(get_time_course(eng))

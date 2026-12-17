@@ -83,14 +83,14 @@
 <span class="r-in"><span><span class="op">)</span>, <span class="va">cfg</span><span class="op">)</span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="va">eng</span> <span class="op">&lt;-</span> <span class="fu">methods</span><span class="fu">::</span><span class="fu"><a href="https://rdrr.io/r/methods/new.html" class="external-link">new</a></span><span class="op">(</span><span class="st">"DiagnosticEngine"</span>, config_path <span class="op">=</span> <span class="va">cfg</span><span class="op">)</span></span></span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> DiagnosticEngine initialized. Schema loaded from: file1c307f5fc217.yaml</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> DiagnosticEngine initialized. Schema loaded from: file19447f62bf4b.yaml</span>
 <span class="r-in"><span><span class="va">eng</span> <span class="op">&lt;-</span> <span class="fu"><a href="ingest_time_course.html">ingest_time_course</a></span><span class="op">(</span><span class="va">eng</span>, <span class="va">df</span><span class="op">)</span></span></span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> Time course ingested successfully. Data locked at 100 rows by 3 schema variables.</span>
 <span class="r-in"><span><span class="va">dip_ctrl</span> <span class="op">&lt;-</span> <span class="fu">simulate_dip_control</span><span class="op">(</span><span class="va">eng</span>, N <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">10</span>, <span class="fl">20</span><span class="op">)</span>, iterations <span class="op">=</span> <span class="fl">10</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">dip_ctrl</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>     N     Median        Q05        Q95 Threshold</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 99 10 0.08333333 0.06666667 0.11722222 0.5667017</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> 90 20 0.07894737 0.06552632 0.08565789 0.5294994</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>     N     Median        Q05       Q95 Threshold</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 99 10 0.09444444 0.07370370 0.1368056 0.5667017</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> 90 20 0.08815789 0.07368421 0.1069737 0.5294994</span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/unlink.html" class="external-link">unlink</a></span><span class="op">(</span><span class="va">cfg</span><span class="op">)</span></span></span>
 </code></pre></div>
     </div>

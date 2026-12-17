@@ -13,7 +13,7 @@ assess_forest_stability(
   tree_counts = c(10, 50, 100, 200, 300, 400, 500),
   sample_sizes = c(64, 128, 256, 512),
   baseline_trees = 2000,
-  seed = 42
+  seed = NULL
 )
 ```
 
@@ -42,7 +42,10 @@ assess_forest_stability(
 
 - seed:
 
-  Integer for reproducibility.
+  Optional integer seed passed to
+  [`isotree::isolation.forest()`](https://rdrr.io/pkg/isotree/man/isolation.forest.html)
+  for reproducibility. If `NULL` (default), a seed is drawn from R's
+  current random number stream.
 
 ## Value
 
@@ -70,8 +73,8 @@ res <- assess_forest_stability(
 #> Stability assessment complete.
 print(res)
 #>   ntrees sample_size spearman_rho
-#> 1     10          32    0.8949714
-#> 2     25          32    0.9479856
-#> 3     10          64    0.8524640
-#> 4     25          64    0.9573357
+#> 1     10          32    0.9102660
+#> 2     25          32    0.9388475
+#> 3     10          64    0.9065766
+#> 4     25          64    0.9769725
 ```

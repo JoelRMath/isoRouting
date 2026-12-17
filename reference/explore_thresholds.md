@@ -40,6 +40,12 @@ explore_thresholds(
 
   Integer. Overrides YAML if provided.
 
+## Value
+
+A `data.frame` with two columns: `Threshold` (numeric candidate anomaly
+score cutoffs) and `Event_Count` (integer count of observations scoring
+at or above each threshold).
+
 ## Examples
 
 ``` r
@@ -58,7 +64,7 @@ yaml::write_yaml(list(
   target_variables = c("x1", "x2")
 ), cfg)
 eng <- methods::new("DiagnosticEngine", config_path = cfg)
-#> DiagnosticEngine initialized. Schema loaded from: file1c305fd8e0ad.yaml
+#> DiagnosticEngine initialized. Schema loaded from: file19449081f5b.yaml
 eng <- ingest_time_course(eng, df)
 #> Time course ingested successfully. Data locked at 100 rows by 3 schema variables.
 explore_thresholds(eng, thresholds = c(0.50, 0.55, 0.60))
