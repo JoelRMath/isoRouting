@@ -33,7 +33,7 @@ yaml::write_yaml(list(
   target_variables = c("x1", "x2")
 ), cfg)
 eng <- methods::new("DiagnosticEngine", config_path = cfg)
-#> DiagnosticEngine initialized. Schema loaded from: file19443b97a6d8.yaml
+#> DiagnosticEngine initialized. Schema loaded from: file19629b0271d.yaml
 get_hyperparameters(eng)
 #> $anomaly_threshold
 #> [1] 0.55
